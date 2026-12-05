@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DevCon</string>
+    <string name="share_label">DevCon</string>
+    <string name="setup_title">DevCon setup</string>
+</resources>

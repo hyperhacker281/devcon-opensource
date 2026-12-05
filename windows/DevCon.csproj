@@ -1,0 +1,51 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- DevCon for Windows: one exe that is
+         * the tray/client app (no arguments; WebView2 window hosting the shared ui/),
+         * the DevCon Host Windows service (the service argument, runs as LocalSystem),
+         * the installer/uninstaller (install / uninstall arguments, needs admin),
+         * the screen capture helper (capture argument; started by the service as SYSTEM in the console session).
+       Built by .github/workflows/windows.yml into one self-contained DevCon-Windows-1.0.N.exe.
+       The shared web UI (../ui, copied to ./ui by the workflow) is embedded and extracted at runtime. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <ApplicationIcon>devcon.ico</ApplicationIcon>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>DevCon</AssemblyName>
+    <RootNamespace>DevCon</RootNamespace>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Version>1.0.0</Version>
+    <Product>DevCon</Product>
+    <Company>DevCon</Company>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <NoWarn>$(NoWarn);CA1416;SYSLIB0057;CS1998;CS4014</NoWarn>
+    <!-- screen capture helper (src/Capture): raw COM vtable calls into D3D11/DXGI/Media Foundation -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Kestrel (host HTTPS/WebSocket server and the tray's 127.0.0.1 proxy) -->
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4314.35" />
+    <PackageReference Include="System.ServiceProcess.ServiceController" Version="10.0.15" />
+    <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="10.0.15" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- the shared web UI, extracted to %LOCALAPPDATA%\DevCon\ui at runtime -->
+    <EmbeddedResource Include="..\ui\**\*" LogicalName="ui/%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+
+</Project>
