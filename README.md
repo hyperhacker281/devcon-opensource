@@ -4,9 +4,9 @@
 
 Pair your own devices over Tailscale, browse authorized files, and use platform-specific controls from a common interface. Android and Windows can host sessions. iPad acts as a client.
 
-[Try the animated pairing demo](https://project-workflow-demos.vercel.app/#devcon)
+[Try the animated pairing demo](https://devcon-live-demo.vercel.app/)
 
-[![A paired phone and laptop after a simulated file transfer](docs/demo-preview.png)](https://project-workflow-demos.vercel.app/#devcon)
+[![A paired phone and laptop after a simulated file transfer](docs/demo-preview.png)](https://devcon-live-demo.vercel.app/)
 
 ## Try the interface with sample devices
 
